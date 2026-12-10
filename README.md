@@ -1,28 +1,27 @@
-# 📂 File Uploader (PHP, HTML, CSS, JavaScript)
+# Photo Uploader
 
-A simple and secure **File Upload System** built using **PHP** for the backend and **HTML, CSS, and JavaScript** for the frontend.  
-This project allows users to upload files from their computer to the server with basic validation.  
+An upload form with a real progress bar, built to show how upload progress actually works.
 
----
+## What it does
 
-## 🚀 Features
+- The front end sends the file with `XMLHttpRequest` so `upload.onprogress` can drive the bar.
+- `upload.php` receives the file, waits 2 seconds on purpose (so the progress is visible on a local machine), then moves it into `files/` with a timestamp prefix to avoid collisions.
+- The bar reports percentage and completion state.
 
-- Upload files to server directory  
-- File size validation (configurable in PHP)  
-- Restrict file types (e.g., images, PDFs, docs)  
-- Progress bar with JavaScript (optional)  
-- Responsive design  
+## Stack
 
----
+PHP on the server, vanilla JavaScript on the client.
 
-## 🛠️ Technologies Used
+## Run it
 
-- **HTML5** – Form & structure  
-- **CSS3** – Styling and layout  
-- **JavaScript (ES6)** – Interactivity & progress indicator  
-- **PHP 8+** – Server-side file handling  
+Needs a PHP-capable server:
 
----
+```bash
+php -S localhost:8000
+```
 
-## 📂 Project Structure
+Then open `http://localhost:8000` and create a writable `files/` directory.
 
+## Note
+
+The 2-second `sleep()` in `upload.php` is a demo aid. Remove it for real use, and add file-type and size validation before this touches a public server.
